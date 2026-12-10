@@ -1,142 +1,246 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Página Inicial</title>
+    <title>Paraquedas Consultoria ESG</title>
+    <meta name="description" content="Consultoria ESG: diagnóstico, estratégias de sustentabilidade, relatórios, código de ética e pilares culturais." />
+    <meta name="theme-color" content="#505050" />
+    <link rel="icon" type="image/png" href="img/web/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="icon"
-      type="images/x-icon"
-      href="img/teste-removebg-preview.png"
-    />
-    <link rel="stylesheet" type="text/css" href="script/css/style.css" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Fira Sans"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;700&display=swap"
     />
+    <link rel="stylesheet" href="script/css/style.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script src="script/js/script.js" defer></script>
   </head>
 
   <body>
-    <!-- <script src="/script/js/script.js"></script> -->
-    <header>
-      <table>
-        <tr>
-          <td><a href="/index.html">Pagina Inicial</a></td>
-          <td>
-            <a href=".script/html/VoeComAParaquedas.html"
-              >Voe com a Paraquedas</a
-            >
-          </td>
-          <td><a href=".script/html/ParaquedasESG.html">Paraquedas ESG</a></td>
-          <td><a href=""></a></td>
-          <td><a href=""></a></td>
-        </tr>
-      </table>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+      <div class="container">
+        <a class="logo" href="index.html">
+          <img src="img/web/logo.png" alt="Paraquedas Consultoria ESG" width="440" height="127" />
+        </a>
+        <button class="menu-botao" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menu" aria-label="Principal">
+          <ul>
+            <li><a href="index.html" aria-current="page">Início</a></li>
+            <li><a href="script/html/VoeComAParaquedas.html">Voe com a Paraquedas</a></li>
+            <li><a href="script/html/ParaquedasESG.html">Paraquedas ESG</a></li>
+            <li><a class="botao" href="#contato">Fale conosco</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
-    <div class="imgParaq2">
-      <img src=img/imgParaq2.jpg" />
-      <label id="textoParaq2"
-        >Vamos saltar para <br />
-        um novo mundo?</label
-      >
-    </div>
-
-    <div class="textoOqESG">
-      <p>
-        <span class="oqESG"> O que significa "ESG"?</span>
-        <span class="underlineOqESG"></span> <br />
-        ESG é uma sigla em inglês para “Environmental, Social and Governance”,
-        (ambiental, social e governança, em português). Geralmente, ela é usada
-        para se referir às práticas ambientais, sociais e de governança de uma
-        empresa. <br /><br />
-        O ESG é um conjunto de padrões e boas práticas que visa definir se a
-        operação de uma empresa é socialmente consciente, sustentável e
-        corretamente gerenciada
-      </p>
-    </div>
-
-    <div class="espacador"></div>
-
-    <div class="textoConsultESG">
-      <p>
-        <span class="oqESG">
-          O que é uma <br />
-          consultoria ESG?</span
-        >
-        <span class="underlineConsultESG"></span> <br />
-        Antes de começarmos, saiba que não é tão difícil contribuir para um
-        mundo melhor.<br /><br />
-        Você saberia dizer quantas ações sua empresa realiza e que contribuem
-        com a sustentabilidade? E para o meio ambiente? E em sua comunidade?<br />Nosso
-        papel como consultoria é o de realizar um diagnóstico para conhecer a
-        maturidade de sua atuação e construir, juntos, estratégias para
-        documentar e executar ações ESG, elaborando Relatórios de
-        Sustentabilidade, Códigos de Ética e descobrindo os Pilares Culturais de
-        seu negócio (Propósito, Missão, Visão e Valores).
-      </p>
-    </div>
-
-    <div class="impactos">
-      <div class="recAmarelo">
-        <!-- retangulo amarelo-->
-        <div class="titRec">NOSSOS IMPACTOS</div>
-        <!--titulo do retangulo-->
-      </div>
-      <div class="espacadores">
-        <div class="espacadorImpac1">
-          <div class="numeros1">03</div>
-          <div class="infoNumeros1">Propósitos Encontrados</div>
-        </div>
-        <div class="espacadorImpac2">
-          <div class="numeros2">+100</div>
-          <div class="infoNumeros2">
-            <span class="tamanhoFonte1">Projetos ODS Auditados<br /></span>
-            <span class="tamanhoFonte2"
-              >Com certificação ODS instituto ACIM</span
-            >
+    <main id="conteudo">
+      <section class="hero">
+        <img src="img/imgParaq2.jpg" alt="" width="1600" height="1067" class="hero-fundo" fetchpriority="high" />
+        <div class="container">
+          <p class="sobretitulo">Consultoria ESG</p>
+          <h1>Vamos saltar para um novo mundo?</h1>
+          <div class="acoes">
+            <a class="botao" href="script/html/VoeComAParaquedas.html">Conheça os serviços</a>
+            <a class="botao botao-contorno" href="#contato">Fale com a gente</a>
           </div>
         </div>
-        <div class="espacadorImpac3">
-          <div class="numeros3">1.478</div>
-          <div class="infoNumeros3">Colaboradores Impactados</div>
+      </section>
+
+      <section class="secao">
+        <div class="container texto">
+          <h2 class="titulo">O que significa “ESG”?</h2>
+          <p>
+            ESG é uma sigla em inglês para “Environmental, Social and Governance”
+            (ambiental, social e governança, em português). Geralmente, ela é usada
+            para se referir às práticas ambientais, sociais e de governança de uma
+            empresa.
+          </p>
+          <p>
+            O ESG é um conjunto de padrões e boas práticas que visa definir se a
+            operação de uma empresa é socialmente consciente, sustentável e
+            corretamente gerenciada.
+          </p>
+          <div class="acoes">
+            <a class="botao botao-contorno" href="script/html/ParaquedasESG.html">Entenda os três pilares</a>
+          </div>
         </div>
+      </section>
+
+      <div class="container">
+        <hr class="divisor" />
       </div>
-    </div>
-    <div class="pqContratar">
-      <p>
-        <span class="oqESG"> <b>Porque devem nos contratar?</b></span>
-        <span class="underlinePqContratar"></span><br />
-        Atuamos diretamente na criação de valor no seu negócio, integrando ações
-        de sustentabilidade na gestão empresarial, ou seja, é a Paraquedas que
-        vai formalizar relatórios, código de ética, criar pilares culturais,
-        criar comitês para o desenvolvimento de estratégias de sustentabilidade
-        e muito mais.<br /><br /><br />
-        Tudo realizado com <b>Leveza</b>, <b>Criatividade</b>,
-        <b>Adrenalina</b> e <b>Comprometimento</b>.
-      </p>
-    </div>
 
-    <div class="carousel">
-      <img src="img/avaliacaoCasaSold.png" alt="img" />
-      <img src="img/avaliacaoTerapeutas.png" alt="img" />
-      <img src="img/avaliacaoRoup.png" alt="img" />
-    </div>
+      <section class="secao">
+        <div class="container texto">
+          <h2 class="titulo">O que é uma consultoria ESG?</h2>
+          <p>
+            Antes de começarmos, saiba que não é tão difícil contribuir para um mundo
+            melhor.
+          </p>
+          <p>
+            Você saberia dizer quantas ações sua empresa realiza e que contribuem com
+            a sustentabilidade? E para o meio ambiente? E em sua comunidade?
+          </p>
+          <p>
+            Nosso papel como consultoria é o de realizar um diagnóstico para conhecer
+            a maturidade de sua atuação e construir, juntos, estratégias para
+            documentar e executar ações ESG, elaborando Relatórios de
+            Sustentabilidade, Códigos de Ética e descobrindo os Pilares Culturais de
+            seu negócio (Propósito, Missão, Visão e Valores).
+          </p>
+        </div>
+      </section>
 
-    <div class="nossosClientes">
-      <img src="img/clientes.png" />
-    </div>
+      <section class="secao secao-verde impactos">
+        <div class="container">
+          <h2 class="selo-titulo">Nossos impactos</h2>
+          <ul class="numeros">
+            <li>
+              <strong>03</strong>
+              <span>Propósitos Encontrados</span>
+            </li>
+            <li>
+              <strong>+100</strong>
+              <span>
+                Projetos ODS Auditados
+                <small>Com certificação ODS do Instituto ACIM</small>
+              </span>
+            </li>
+            <li>
+              <strong>1.478</strong>
+              <span>Colaboradores Impactados</span>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-    <footer id="footer">
-      <table>
-        <tr>
-          <td>Paraquedas Consultoria ESG</td>
-          <td>paraquedas.esg</td>
-          <td>R. Santos Dumont, 50</td>
-          <td>(44) 99984-2554</td>
-          <td>contato@paraquedasconsultoria.com.br</td>
-        </tr>
-      </table>
+      <section class="secao">
+        <div class="container">
+          <div class="texto">
+            <h2 class="titulo">Por que nos contratar?</h2>
+            <p>
+              Atuamos diretamente na criação de valor no seu negócio, integrando ações
+              de sustentabilidade na gestão empresarial, ou seja, é a Paraquedas que
+              vai formalizar relatórios, código de ética, criar pilares culturais,
+              criar comitês para o desenvolvimento de estratégias de sustentabilidade
+              e muito mais.
+            </p>
+            <p>Tudo realizado com:</p>
+          </div>
+          <ul class="valores">
+            <li><img src="img/web/valor-leveza.png" alt="Leveza" width="560" height="139" loading="lazy" /></li>
+            <li><img src="img/web/valor-criatividade.png" alt="Criatividade" width="560" height="75" loading="lazy" /></li>
+            <li><img src="img/web/valor-adrenalina.png" alt="Adrenalina" width="560" height="103" loading="lazy" /></li>
+            <li><img src="img/web/valor-comprometimento.png" alt="Comprometimento" width="560" height="69" loading="lazy" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="secao secao-verde">
+        <div class="container">
+          <h2 class="titulo">O que dizem nossos clientes</h2>
+          <div class="depoimentos">
+            <figure class="depoimento">
+              <img src="img/web/cliente-casa-do-soldador.png" alt="Casa do Soldador" width="360" height="72" loading="lazy" />
+              <blockquote>
+                <p>“Toda entrega é muito clara, de forma didática, as explicações, ajustes e até o design.”</p>
+              </blockquote>
+              <figcaption>
+                Amanda V.
+                <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              </figcaption>
+            </figure>
+            <figure class="depoimento">
+              <img src="img/web/cliente-santa-rita.png" alt="Roupeiro Santa Rita de Cássia" width="248" height="88" loading="lazy" />
+              <blockquote>
+                <p>“Participar desse projeto com pessoas tão especiais e comprometidas é uma grande alegria.”</p>
+              </blockquote>
+              <figcaption>
+                Noth Camarão
+                <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              </figcaption>
+            </figure>
+            <figure class="depoimento">
+              <img src="img/web/cliente-sicoob.png" alt="Sicoob Metropolitano" width="360" height="111" loading="lazy" />
+              <blockquote>
+                <p>“Empresa muito prestativa e atenta às novidades que nos fazem crescer dentro dos padrões ESG.”</p>
+              </blockquote>
+              <figcaption>
+                Daiane H.
+                <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao">
+        <div class="container">
+          <div class="clientes">
+            <h2>Nossos clientes</h2>
+            <ul class="lista-clientes">
+              <li><img src="img/web/cliente-casa-do-soldador.png" alt="Casa do Soldador" width="360" height="72" loading="lazy" /></li>
+              <li><img src="img/web/cliente-aciap.png" alt="ACIAP" width="360" height="88" loading="lazy" /></li>
+              <li><img src="img/web/cliente-ecovale.png" alt="Ecovale" width="360" height="71" loading="lazy" /></li>
+              <li><img src="img/web/cliente-santa-rita.png" alt="Roupeiro Santa Rita de Cássia" width="248" height="88" loading="lazy" /></li>
+              <li><img src="img/web/cliente-sicoob.png" alt="Sicoob Metropolitano" width="360" height="111" loading="lazy" /></li>
+              <li><img src="img/web/cliente-tamellini.png" alt="Gustavo Tamellini Concept Hair" width="224" height="126" loading="lazy" /></li>
+              <li><img src="img/web/cliente-matera.png" alt="Matera" width="300" height="78" loading="lazy" /></li>
+              <li><img src="img/web/cliente-instituto-acim.png" alt="Instituto ACIM" width="216" height="136" loading="lazy" /></li>
+              <li><img src="img/web/cliente-podium.png" alt="Podium Alimentos" width="330" height="151" loading="lazy" /></li>
+              <li><img src="img/web/cliente-livre-escolha.png" alt="LivreEscolha Gestão Telecom" width="260" height="161" loading="lazy" /></li>
+              <li><img src="img/web/cliente-dt-limp.png" alt="DT Limp" width="318" height="126" loading="lazy" /></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape" id="contato">
+      <div class="container">
+        <div class="rodape-marca">
+          <img src="img/web/logo.png" alt="Paraquedas Consultoria ESG" width="440" height="127" loading="lazy" />
+          <p>Vamos saltar para um novo mundo?</p>
+        </div>
+        <address>
+          <ul class="contatos">
+            <li>
+              <a href="https://www.instagram.com/paraquedas.esg/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+                paraquedas.esg
+              </a>
+            </li>
+            <li>
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>
+                R. Santos Dumont, 50
+              </span>
+            </li>
+            <li>
+              <a href="tel:+5544999842554">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" /></svg>
+                (44) 99984-2554
+              </a>
+            </li>
+            <li>
+              <a href="mailto:contato@paraquedasconsultoria.com.br">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                contato@paraquedasconsultoria.com.br
+              </a>
+            </li>
+          </ul>
+        </address>
+      </div>
+      <p class="direitos">© Paraquedas Consultoria ESG</p>
     </footer>
   </body>
 </html>
