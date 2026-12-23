@@ -235,6 +235,19 @@ h3 {
   border-radius: 999px;
 }
 
+.titulo-menor {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+}
+
+.titulo-lateral {
+  text-align: left;
+}
+
+.titulo-lateral::after {
+  margin-inline: 0;
+}
+
 .texto {
   max-width: 52rem;
   margin-inline: auto;
@@ -331,8 +344,8 @@ h3 {
 }
 
 .resumo img {
-  width: auto;
-  height: 4.5rem;
+  width: 4rem;
+  height: 4rem;
   margin-bottom: 1.25rem;
 }
 
@@ -374,21 +387,10 @@ h3 {
   text-align: center;
 }
 
-.selo-titulo {
-  display: inline-block;
-  padding: 0.9rem 2.25rem;
-  background: var(--amarelo);
-  color: var(--grafite);
-  border-radius: var(--raio);
-  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.25rem);
-  text-transform: uppercase;
-}
-
 .numeros {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 3rem;
-  margin-top: 3rem;
 }
 
 .numeros li {
@@ -492,23 +494,12 @@ h3 {
   text-align: center;
 }
 
-.clientes h2 {
-  display: inline-block;
-  padding: 0.5rem 1.25rem;
-  background: var(--verde);
-  color: var(--branco);
-  border-radius: 12px;
-  font-size: 1.15rem;
-  text-transform: uppercase;
-}
-
 .lista-clientes {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 1.5rem 2.5rem;
-  margin-top: 1.75rem;
 }
 
 .lista-clientes li {
@@ -526,16 +517,6 @@ h3 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 3rem clamp(2rem, 6vw, 5rem);
-}
-
-.explicacao .titulo {
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  text-align: left;
-}
-
-.explicacao .titulo::after {
-  margin-inline: 0;
 }
 
 .explicacao p + p {
@@ -597,11 +578,6 @@ h3 {
   scroll-margin-top: 1.5rem;
 }
 
-.grupo > h2 {
-  color: var(--verde);
-  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
-}
-
 .servicos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -617,20 +593,17 @@ h3 {
 }
 
 .servico-icone {
-  display: flex;
-  align-items: center;
-  height: 5rem;
   margin-bottom: 1.25rem;
 }
 
 .servico-icone img {
-  width: auto;
-  max-width: 6rem;
-  max-height: 5rem;
+  width: 4rem;
+  height: 4rem;
 }
 
 .servico h3 {
   margin-bottom: 0.5rem;
+  color: var(--verde);
   font-size: 1.3rem;
 }
 
@@ -646,8 +619,7 @@ h3 {
 }
 
 .servico-largo .servico-icone {
-  flex: 0 0 6rem;
-  justify-content: center;
+  flex: none;
   margin-bottom: 0;
 }
 
@@ -931,17 +903,14 @@ h3 {
 
   .servico-icone,
   .servico-largo .servico-icone {
-    justify-content: center;
-    height: 3.25rem;
     margin-bottom: 0;
   }
 
   .servico-icone img,
   .resumo img {
-    max-width: 3.25rem;
-    height: auto;
-    max-height: 3.25rem;
-    margin: 0 auto;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin: 0;
   }
 
   .lista-clientes {
