@@ -61,7 +61,7 @@ const abaixoDaTela = (item) => item.getBoundingClientRect().top > innerHeight;
 if (!menosMovimento && "IntersectionObserver" in window) {
   // Cartões que sobem de leve; os que já estão na tela ao abrir ficam como estão
   const cartoes = [
-    ...document.querySelectorAll(".resumo, .servico, .depoimento"),
+    ...document.querySelectorAll(".resumo, .servico, .depoimento, .motivo, .cliente"),
   ].filter(abaixoDaTela);
 
   cartoes.forEach((cartao) => {

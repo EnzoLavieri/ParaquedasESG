@@ -316,7 +316,10 @@ h3 {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(255 255 255 / 88%) 25%, transparent 65%);
+  background:
+    /* a foto se dissolve na cor da seção seguinte */
+    linear-gradient(0deg, var(--fundo), rgb(244 248 247 / 70%) 9%, rgb(244 248 247 / 0%) 30%),
+    linear-gradient(90deg, rgb(255 255 255 / 88%) 25%, transparent 65%);
 }
 
 .hero h1 {
@@ -573,11 +576,40 @@ h3 {
   font-weight: 400;
 }
 
+.motivos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.motivo {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.motivo h3 {
+  color: var(--verde);
+  font-size: 1.3rem;
+}
+
+.motivo p {
+  margin-top: 0.5rem;
+}
+
+.valores-titulo {
+  margin-top: 3.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .valores {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
-  margin-top: 2.5rem;
+  margin-top: 1.25rem;
 }
 
 .valores li {
@@ -635,28 +667,27 @@ h3 {
   letter-spacing: 0.1em;
 }
 
-.clientes {
-  padding-block: 2.5rem;
-  text-align: center;
-}
-
 .lista-clientes {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: 1.5rem 2.5rem;
+  gap: 1.5rem;
 }
 
-.lista-clientes li {
-  display: flex;
-  justify-content: center;
-  flex: 0 1 8rem;
+.cliente {
+  display: grid;
+  place-items: center;
+  flex: 0 1 calc((100% - 3 * 1.5rem) / 4);
+  min-height: 10rem;
+  padding: 1.5rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
 }
 
-.lista-clientes img {
+.cliente img {
   width: auto;
-  max-height: 3.75rem;
+  max-height: 5.5rem;
 }
 
 .explicacao {
@@ -924,6 +955,14 @@ h3 {
 }
 
 @media (max-width: 860px) {
+  .cliente {
+    flex-basis: calc((100% - 2 * 1.5rem) / 3);
+  }
+
+  .motivos {
+    grid-template-columns: 1fr;
+  }
+
   .js .menu-botao {
     display: grid;
     gap: 5px;
@@ -965,7 +1004,7 @@ h3 {
   .hero {
     align-items: flex-end;
     min-height: 42rem;
-    background: var(--branco);
+    background: var(--fundo);
   }
 
   /* foto só na parte de cima, para o texto não cobrir o paraquedista */
@@ -977,9 +1016,9 @@ h3 {
   .hero::after {
     background: linear-gradient(
       0deg,
-      var(--branco) 36%,
-      rgb(255 255 255 / 80%) 54%,
-      transparent 74%
+      var(--fundo) 36%,
+      rgb(244 248 247 / 80%) 54%,
+      rgb(244 248 247 / 0%) 74%
     );
   }
 
@@ -1091,11 +1130,13 @@ h3 {
   }
 
   .lista-clientes {
-    gap: 1.25rem 1.5rem;
+    gap: 1rem;
   }
 
-  .lista-clientes li {
-    flex-basis: 5.5rem;
+  .cliente {
+    flex-basis: calc((100% - 1rem) / 2);
+    min-height: 7.5rem;
+    padding: 1rem;
   }
 }
 
