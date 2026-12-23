@@ -18,7 +18,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Parapente sobre montanhas e a frase: Vamos saltar para um novo mundo?" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#505050" />
+    <meta name="theme-color" content="#087f8c" />
     <link rel="icon" type="image/png" href="img/web/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,7 +57,13 @@
 
     <main id="conteudo">
       <section class="hero">
-        <img src="img/imgParaq2.jpg" alt="" width="1600" height="1067" class="hero-fundo" fetchpriority="high" />
+        <!-- o navegador escolhe o tamanho conforme a tela; no celular a foto é cortada nas laterais, por isso os 660px -->
+        <img
+          src="img/imgParaq2.jpg"
+          srcset="img/web/topo-1600.jpg 1600w, img/web/topo-2560.jpg 2560w, img/imgParaq2.jpg 3840w"
+          sizes="(max-width: 860px) max(100vw, 660px), 100vw"
+          alt="" width="3840" height="2560" class="hero-fundo" fetchpriority="high"
+        />
         <div class="container">
           <p class="sobretitulo">Consultoria ESG</p>
           <h1>Vamos saltar para um novo mundo?</h1>
