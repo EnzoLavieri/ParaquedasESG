@@ -23,3 +23,20 @@ if (botao && menu) {
     }
   });
 }
+
+// Botão fixo do WhatsApp: some enquanto outro botão igual está na tela
+const fixo = document.querySelector(".whatsapp-fixo");
+const botoesDaPagina = document.querySelectorAll("main .botao-whatsapp");
+
+if (fixo && botoesDaPagina.length && "IntersectionObserver" in window) {
+  fixo.classList.add("oculto"); // evita piscar ao abrir a página
+  const visiveis = new Set();
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) visiveis.add(target);
+      else visiveis.delete(target);
+    });
+    fixo.classList.toggle("oculto", visiveis.size > 0);
+  });
+  botoesDaPagina.forEach((item) => observador.observe(item));
+}

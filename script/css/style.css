@@ -12,13 +12,14 @@
 
 :root {
   --cinza: #505050;
-  --cinza-escuro: #3d3d3d;
   --grafite: #1d1d1d;
   --verde: #087f8c;
   --amarelo: #ffd71a;
   --branco: #fff;
+  --fundo: #f4f8f7;
+  --borda: #d9e4e3;
   --raio: 20px;
-  --sombra: 0 10px 30px rgb(0 0 0 / 22%);
+  --sombra: 0 8px 24px rgb(29 29 29 / 10%);
   --largura: 1140px;
   --espaco-secao: clamp(3.5rem, 8vw, 6rem);
   --altura-topo: 5rem;
@@ -43,8 +44,8 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: var(--cinza);
-  color: var(--branco);
+  background-color: var(--fundo);
+  color: var(--grafite);
   font-family: "Fira Sans", system-ui, sans-serif;
   font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
   line-height: 1.6;
@@ -76,8 +77,14 @@ h3 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--amarelo);
+  outline: 3px solid var(--verde);
   outline-offset: 3px;
+}
+
+.topo :focus-visible,
+.secao-verde :focus-visible,
+.rodape :focus-visible {
+  outline-color: var(--amarelo);
 }
 
 .container {
@@ -107,6 +114,7 @@ h3 {
   top: 0;
   z-index: 10;
   background-color: var(--cinza);
+  color: var(--branco);
   box-shadow: 0 2px 14px rgb(0 0 0 / 25%);
 }
 
@@ -174,6 +182,22 @@ h3 {
   border-color: currentColor;
 }
 
+.botao-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.botao-whatsapp img {
+  flex: 0 0 1.35rem;
+  width: 1.35rem;
+}
+
+/* Botão que acompanha a rolagem; só aparece em telas menores */
+.whatsapp-fixo {
+  display: none;
+}
+
 .acoes {
   display: flex;
   flex-wrap: wrap;
@@ -188,6 +212,11 @@ h3 {
 
 .secao-verde {
   background: var(--verde);
+  color: var(--branco);
+}
+
+.secao-branca {
+  background: var(--branco);
 }
 
 .titulo {
@@ -214,13 +243,6 @@ h3 {
 
 .texto p + p {
   margin-top: 1.25rem;
-}
-
-.divisor {
-  height: 4px;
-  background: var(--grafite);
-  border: 0;
-  border-radius: 999px;
 }
 
 /* ===== 5. Página inicial ===== */
@@ -250,13 +272,20 @@ h3 {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(255 255 255 / 75%), transparent 60%);
+  background: linear-gradient(90deg, rgb(255 255 255 / 88%) 25%, transparent 65%);
 }
 
 .hero h1 {
   max-width: 13ch;
   font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4rem);
   line-height: 1.15;
+}
+
+.hero-texto {
+  max-width: 30rem;
+  margin-top: 1rem;
+  font-size: 1.15em;
+  line-height: 1.5;
 }
 
 .hero .acoes {
@@ -278,6 +307,67 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.resumos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.resumo {
+  position: relative;
+  padding: 1.75rem 1.5rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.resumo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra);
+}
+
+.resumo img {
+  width: auto;
+  height: 4.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.resumo h3 {
+  color: var(--verde);
+  font-size: 1.3rem;
+}
+
+.resumo a {
+  text-decoration: none;
+}
+
+/* o cartão inteiro é clicável */
+.resumo a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raio);
+}
+
+.resumo a:focus-visible {
+  outline: none;
+}
+
+.resumo a:focus-visible::after {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+
+.resumo ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 .impactos {
@@ -347,7 +437,7 @@ h3 {
   place-items: center;
   min-height: 7rem;
   padding: 1.25rem;
-  background: var(--cinza-escuro);
+  background: var(--verde);
   border-radius: var(--raio);
 }
 
@@ -368,8 +458,8 @@ h3 {
   align-items: center;
   gap: 1.25rem;
   padding: 2rem 1.5rem;
-  background: #efefef;
-  color: var(--grafite);
+  background: var(--branco);
+  border: 1px solid var(--borda);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
   text-align: center;
@@ -398,19 +488,17 @@ h3 {
 }
 
 .clientes {
-  padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
-  background: var(--branco);
-  color: var(--grafite);
-  border-radius: var(--raio);
+  padding-block: 2.5rem;
   text-align: center;
 }
 
 .clientes h2 {
   display: inline-block;
-  padding: 0.6rem 1.5rem;
+  padding: 0.5rem 1.25rem;
   background: var(--verde);
   color: var(--branco);
   border-radius: 12px;
+  font-size: 1.15rem;
   text-transform: uppercase;
 }
 
@@ -419,25 +507,50 @@ h3 {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 2rem 2.5rem;
-  margin-top: 2.5rem;
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.75rem;
 }
 
 .lista-clientes li {
   display: flex;
   justify-content: center;
-  flex: 0 1 9rem;
+  flex: 0 1 8rem;
 }
 
 .lista-clientes img {
   width: auto;
-  max-height: 5rem;
+  max-height: 3.75rem;
+}
+
+.explicacao {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem clamp(2rem, 6vw, 5rem);
+}
+
+.explicacao .titulo {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  text-align: left;
+}
+
+.explicacao .titulo::after {
+  margin-inline: 0;
+}
+
+.explicacao p + p {
+  margin-top: 1.25rem;
+}
+
+.explicacao .acoes {
+  justify-content: flex-start;
 }
 
 /* ===== 6. Serviços ===== */
 
 .citacao-hero {
   position: relative;
+  color: var(--branco);
   isolation: isolate;
   display: flex;
   align-items: center;
@@ -479,60 +592,63 @@ h3 {
   text-align: right;
 }
 
-.lista-servicos {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
+.grupo {
+  margin-top: 4rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.grupo > h2 {
+  color: var(--verde);
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+}
+
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
 }
 
 .servico {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  width: min(78rem, 92%);
-  padding: 1.75rem clamp(1.25rem, 3vw, 2.5rem);
-}
-
-.servico:nth-child(odd) {
-  flex-direction: row-reverse;
-  margin-right: auto;
-  background: linear-gradient(90deg, rgb(8 127 140 / 0%), var(--verde) 35%);
-  border-radius: 0 100px 100px 0;
-  text-align: right;
-}
-
-.servico:nth-child(even) {
-  margin-left: auto;
-  background: linear-gradient(270deg, rgb(255 215 26 / 0%), var(--amarelo) 35%);
-  color: var(--grafite);
-  border-radius: 100px 0 0 100px;
+  padding: 1.75rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
 }
 
 .servico-icone {
-  display: grid;
-  place-items: center;
-  flex: 0 0 8rem;
-  width: 8rem;
-  height: 8rem;
-  background: var(--branco);
-  border-radius: 50%;
-  box-shadow: var(--sombra);
+  display: flex;
+  align-items: center;
+  height: 5rem;
+  margin-bottom: 1.25rem;
 }
 
 .servico-icone img {
   width: auto;
-  max-width: 5rem;
+  max-width: 6rem;
   max-height: 5rem;
 }
 
-.servico-texto {
-  max-width: 46rem;
+.servico h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
 }
 
-.servico h2 {
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.9rem);
-  text-transform: uppercase;
+.servico p {
+  font-size: 1.05rem;
+}
+
+.servico-largo {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  grid-column: 1 / -1;
+}
+
+.servico-largo .servico-icone {
+  flex: 0 0 6rem;
+  justify-content: center;
+  margin-bottom: 0;
 }
 
 .topicos {
@@ -544,8 +660,8 @@ h3 {
 
 .topicos li {
   padding: 0.3rem 0.9rem;
-  background: var(--grafite);
-  color: var(--branco);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
   border-radius: 999px;
   font-size: 0.95rem;
 }
@@ -619,7 +735,8 @@ h3 {
 
 .rodape {
   padding-block: 3rem 1.5rem;
-  background: var(--verde);
+  background: var(--cinza);
+  color: var(--branco);
   border-top: 6px solid var(--amarelo);
   font-size: 1rem;
 }
@@ -681,6 +798,13 @@ h3 {
 
 /* ===== 9. Telas menores ===== */
 
+@media (max-width: 1000px) {
+  .resumos,
+  .servicos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 860px) {
   .js .menu-botao {
     display: grid;
@@ -722,18 +846,22 @@ h3 {
 
   .hero {
     align-items: flex-end;
-    min-height: 34rem;
+    min-height: 42rem;
+    background: var(--branco);
   }
 
+  /* foto só na parte de cima, para o texto não cobrir o paraquedista */
   .hero-fundo {
+    height: 65%;
     object-position: 68% top;
   }
 
   .hero::after {
     background: linear-gradient(
       0deg,
-      rgb(255 255 255 / 92%) 28%,
-      transparent 68%
+      var(--branco) 36%,
+      rgb(255 255 255 / 80%) 54%,
+      transparent 74%
     );
   }
 
@@ -741,28 +869,87 @@ h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .servico:nth-child(n) {
-    flex-direction: column;
-    width: calc(100% - 2rem);
-    margin-inline: auto;
-    border-radius: var(--raio);
-    text-align: center;
+  .explicacao {
+    grid-template-columns: 1fr;
   }
 
-  .servico:nth-child(odd) {
-    background: var(--verde);
+  .whatsapp-fixo {
+    display: inline-flex;
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 5;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+    transition: opacity 0.2s, visibility 0.2s;
   }
 
-  .servico:nth-child(even) {
-    background: var(--amarelo);
+  .whatsapp-fixo.oculto {
+    opacity: 0;
+    visibility: hidden;
   }
 
-  .topicos {
-    justify-content: center;
+  /* espaço para o botão fixo não cobrir o fim da página */
+  .rodape {
+    padding-bottom: 5.5rem;
   }
 
   .citacao-hero::after {
     background: rgb(0 0 0 / 65%);
+  }
+}
+
+@media (max-width: 600px) {
+  .resumos,
+  .servicos {
+    grid-template-columns: 1fr;
+  }
+
+  /* ícone ao lado do título, para o cartão ficar mais baixo */
+  .servico,
+  .resumo {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 1.25rem;
+  }
+
+  .servico-texto {
+    display: contents;
+  }
+
+  .servico p,
+  .servico .topicos,
+  .resumo ul {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .servico h3 {
+    margin-bottom: 0;
+  }
+
+  .servico-icone,
+  .servico-largo .servico-icone {
+    justify-content: center;
+    height: 3.25rem;
+    margin-bottom: 0;
+  }
+
+  .servico-icone img,
+  .resumo img {
+    max-width: 3.25rem;
+    height: auto;
+    max-height: 3.25rem;
+    margin: 0 auto;
+  }
+
+  .lista-clientes {
+    gap: 1.25rem 1.5rem;
+  }
+
+  .lista-clientes li {
+    flex-basis: 5.5rem;
   }
 }
 
