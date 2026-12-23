@@ -198,6 +198,35 @@ h3 {
   display: none;
 }
 
+/* Cartões que surgem na rolagem; o script põe e tira estas classes */
+.a-surgir {
+  opacity: 0;
+}
+
+.surgindo {
+  animation: subir 0.6s ease-out backwards;
+  animation-delay: calc(var(--ordem, 0) * 90ms);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes planar {
+  from {
+    transform: scale(1.12) translate(-3%, -2.5%);
+  }
+}
+
+@media print {
+  .a-surgir {
+    opacity: 1;
+  }
+}
+
 .acoes {
   display: flex;
   flex-wrap: wrap;
@@ -263,6 +292,7 @@ h3 {
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
   min-height: clamp(30rem, 75vh, 40rem);
@@ -278,6 +308,7 @@ h3 {
   height: 100%;
   object-fit: cover;
   object-position: top;
+  animation: planar 4.8s cubic-bezier(0.2, 0.6, 0.3, 1) backwards;
 }
 
 .hero::after {
@@ -303,6 +334,23 @@ h3 {
 
 .hero .acoes {
   justify-content: flex-start;
+}
+
+/* o texto entra em sequência */
+.hero .container > * {
+  animation: subir 0.7s ease-out backwards;
+}
+
+.hero h1 {
+  animation-delay: 0.15s;
+}
+
+.hero .hero-texto {
+  animation-delay: 0.3s;
+}
+
+.hero .container > .acoes {
+  animation-delay: 0.45s;
 }
 
 .hero :focus-visible {
@@ -383,6 +431,103 @@ h3 {
   line-height: 1.4;
 }
 
+.voo {
+  position: relative;
+}
+
+.voo-caminho,
+.voo-parapente {
+  display: none; /* só aparecem depois que o script calcula o caminho */
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.voo.pronto .voo-caminho,
+.voo.pronto .voo-parapente {
+  display: block;
+}
+
+.voo-caminho {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.voo-previsto {
+  stroke: #b4cac8;
+  stroke-dasharray: 1 12;
+}
+
+.voo-percorrido {
+  stroke: var(--verde);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.voo-parapente {
+  z-index: 2;
+  width: 4rem;
+  transform-origin: 50% 100%;
+}
+
+.voo-etapas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 4rem;
+}
+
+.voo-etapas li {
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+/* cada etapa fica mais baixa que a anterior, como em um pouso */
+.voo-etapas li:nth-child(2) {
+  margin-top: 3.5rem;
+}
+
+.voo-etapas li:nth-child(3) {
+  margin-top: 7rem;
+}
+
+.voo-numero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  background: var(--amarelo);
+  border-radius: 50%;
+  font-size: 1.75rem;
+  font-weight: 700;
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+.voo.pronto .voo-numero:not(.alcancado) {
+  background: var(--fundo);
+  box-shadow: inset 0 0 0 3px var(--borda);
+}
+
+.voo-fase {
+  color: var(--verde);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.voo-etapas h3 + p {
+  max-width: 17rem;
+  margin: 0.5rem auto 0;
+}
+
 .impactos {
   text-align: center;
 }
@@ -410,6 +555,7 @@ h3 {
   color: var(--amarelo);
   font-size: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
 
@@ -837,6 +983,37 @@ h3 {
     );
   }
 
+  /* etapas em coluna: o parapente desce ao lado do texto */
+  .voo-etapas {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 3rem;
+  }
+
+  .voo-etapas li,
+  .voo-etapas li:nth-child(n) {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.25rem;
+    margin-top: 0;
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  .voo-numero {
+    margin: 0;
+  }
+
+  .voo-parapente {
+    z-index: 0; /* passa por trás dos números */
+    width: 3.25rem;
+  }
+
+  .voo-etapas h3 + p {
+    max-width: 30rem;
+    margin-inline: 0;
+  }
+
   .valores {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -934,6 +1111,7 @@ h3 {
   }
 
   * {
+    animation: none !important;
     transition: none !important;
   }
 }
